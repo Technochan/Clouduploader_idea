@@ -1,0 +1,33 @@
+
+// Example 1: Upload from ZFS to WorkDrive
+CloudUploader uploader = new CloudUploader(zsoid, zuid);
+
+JSONObject wdConfig = new JSONObject()
+    .put("folderId", "abc123")
+    .put("fileName", "document.pdf");
+
+CloudUploader.UploadConfig config = new CloudUploader.UploadConfig("workdrive", wdConfig)
+    .addFile(CloudUploader.FileInfo.fromZFS("123456", "document.pdf"));
+
+JSONObject result = uploader.upload(config);
+
+
+// Example 2: Upload from DFS to SharePoint
+JSONObject spConfig = new JSONObject()
+    .put("sharepointSiteId", "site_123")
+    .put("sharepointDriveId", "drive_456")
+    .put("folderId", "folder_789")
+    .put("fileName", "report.xlsx");
+
+CloudUploader.UploadConfig config = new CloudUploader.UploadConfig("sharepoint", spConfig)
+    .addFile(CloudUploader.FileInfo.fromDFS("/path/to/file.xlsx", "report.xlsx"));
+
+JSONObject result = uploader.upload(config);
+
+
+// Example 3: Upload multiple files from stream
+CloudUploader.UploadConfig config = new CloudUploader.UploadConfig("workdrive", wdConfig)
+    .addFile(CloudUploader.FileInfo.fromStream(stream1, "file1.pdf", 1024000))
+    .addFile(CloudUploader.FileInfo.fromStream(stream2, "file2.jpg", 2048000));
+
+JSONObject result = uploader.upload(config);

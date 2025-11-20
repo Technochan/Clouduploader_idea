@@ -1,0 +1,40 @@
+
+// Example 1: Upload from ZFS
+CloudUploadService service = new CloudUploadService(zsoid, zuid);
+
+FileMetadata file = FileMetadata.fromZFS("123456", "document.pdf");
+
+CloudUploadRequest request = CloudUploadRequest.builder()
+    .provider("workdrive")
+    .folderId("folder_123")
+    .fileName("document.pdf")
+    .addFile(file)
+    .build();
+
+JSONObject result = service.upload(request);
+
+// Example 2: Upload from DFS with multiple files
+CloudUploadRequest request = CloudUploadRequest.builder()
+    .provider("sharepoint")
+    .metadata("sharepointSiteId", "site_123")
+    .metadata("sharepointDriveId", "drive_456")
+    .metadata("folderId", "folder_789")
+    .fileName("report.xlsx")
+    .addFile(FileMetadata.fromDFS("/path/to/file1.xlsx", "report.xlsx"))
+    .addFile(FileMetadata.fromDFS("/path/to/file2.pdf", "summary.pdf"))
+    .build();
+
+JSONObject result = service.upload(request);
+
+// Example 3: Upload from direct stream
+InputStream stream = // ... get stream
+FileMetadata file = FileMetadata.fromStream(stream, "image.jpg", 1024000);
+
+CloudUploadRequest request = CloudUploadRequest.builder()
+    .provider("workdrive")
+    .folderId("folder_123")
+    .fileName("image.jpg")
+    .addFile(file)
+    .build();
+
+JSONObject result = service.upload(request);
